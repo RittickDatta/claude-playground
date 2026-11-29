@@ -12,5 +12,6 @@ Each mini project lives in its own folder and is independent of the others.
 | --- | --- | --- | --- |
 | [simple-math](simple-math/) | Arithmetic helpers (`add`, `subtract`, `multiply`, `divide`, `remainder`) with input validation and edge-case tests | `node index.js` | `node --test` |
 | [calendar](calendar/) | Calendar website with day, week, month and year views, light/dark mode and saved preferences — plain HTML, CSS and JS | `node serve.js` (or open `index.html`) | `node --test` |
+| [string-utils](string-utils/) | String helpers (`reverse`, `capitalize`) that are Unicode-aware (emoji and accents stay intact), with input validation and tests | `node index.js` | `node --test` |
 
 Commands are run from inside each project's folder.
