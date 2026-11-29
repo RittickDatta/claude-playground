@@ -1,0 +1,14 @@
+# Claude Playground
+A collection of small, independent mini projects for experimenting.
+
+## Layout
+- Each mini project lives in its own top-level folder (e.g. `simple-math/`).
+- Each project has its own `CLAUDE.md` with its commands and conventions; follow that file when working inside the project.
+- Projects don't share code or depend on each other.
+
+## Adding a new project
+- Create a new kebab-case folder at the root (e.g. `string-utils/`).
+- Give it a short `CLAUDE.md` covering what it is, how to run it, and how to test it.
+
+## Environment
+- Windows, PowerShell. Node.js v24 (built-in `node:test` runner available).
