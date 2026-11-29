@@ -9,6 +9,7 @@ A collection of small, independent mini projects for experimenting.
 ## Adding a new project
 - Create a new kebab-case folder at the root (e.g. `string-utils/`).
 - Give it a short `CLAUDE.md` covering what it is, how to run it, and how to test it.
+- Add a row for it to the "Mini projects" table in the root `README.md` (name linked to its folder, description, run and test commands). Keep the table in sync when a project is renamed, removed, or its commands change.
 
 ## Environment
 - Windows, PowerShell. Node.js v24 (built-in `node:test` runner available).
