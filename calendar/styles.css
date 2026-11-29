@@ -1,0 +1,561 @@
+/* ------------------------------------------------------------------
+   Theme tokens
+   Light is the default. Dark applies when the system prefers dark
+   (unless the user picked light), or when the user picked dark.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;               /* page background */
+  --surface: #ffffff;          /* panels, toolbar */
+  --surface-elevated: #ffffff; /* raised items: active toggle, cards */
+  --surface-hover: #eef0f3;
+  --border: #e2e5ea;
+  --border-strong: #cfd4db;
+  --text: #15181d;             /* near-black */
+  --text-muted: #5c636e;       /* gray */
+  --text-subtle: #8b929c;      /* muted gray */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --now: #e5484d;
+  --shadow-elevated: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 8px rgba(16, 24, 40, 0.08);
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --hour-height: 48px;
+  --gutter-width: 56px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --surface: #16191f;
+    --surface-elevated: #20242c;
+    --surface-hover: #232831;
+    --border: #2a2f38;
+    --border-strong: #3a404b;
+    --text: #e6e8eb;
+    --text-muted: #a1a7b0;
+    --text-subtle: #6c737e;
+    --accent: #5b9bff;
+    --accent-hover: #7aafff;
+    --accent-contrast: #0a1020;
+    --accent-soft: rgba(91, 155, 255, 0.12);
+    --now: #ff6369;
+    --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1014;
+  --surface: #16191f;
+  --surface-elevated: #20242c;
+  --surface-hover: #232831;
+  --border: #2a2f38;
+  --border-strong: #3a404b;
+  --text: #e6e8eb;
+  --text-muted: #a1a7b0;
+  --text-subtle: #6c737e;
+  --accent: #5b9bff;
+  --accent-hover: #7aafff;
+  --accent-contrast: #0a1020;
+  --accent-soft: rgba(91, 155, 255, 0.12);
+  --now: #ff6369;
+  --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Toolbar
+   ------------------------------------------------------------------ */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.period-label {
+  margin: 0 0 0 4px;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-group {
+  display: flex;
+}
+
+.btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-btn[data-icon="sun"] .icon-moon,
+.theme-btn[data-icon="moon"] .icon-sun {
+  display: none;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.segmented button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ------------------------------------------------------------------
+   View container and shared pieces
+   ------------------------------------------------------------------ */
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.view.is-year {
+  overflow: auto;
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.day-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.is-today .day-num {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+   Month view
+   ------------------------------------------------------------------ */
+.month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.month-weekdays div {
+  padding: 8px;
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.month-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: minmax(64px, 1fr);
+  overflow: auto;
+}
+
+.month-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 6px;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.month-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.month-cell:nth-last-child(-n + 7) {
+  border-bottom: none;
+}
+
+.month-cell:hover {
+  background: var(--surface-hover);
+}
+
+.month-cell.is-outside .day-num {
+  color: var(--text-subtle);
+}
+
+.month-cell.is-today {
+  background: var(--accent-soft);
+}
+
+.month-cell:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------
+   Day and week views (time grid)
+   ------------------------------------------------------------------ */
+.tg-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.tg-row {
+  display: grid;
+  grid-template-columns: var(--gutter-width) repeat(var(--cols), minmax(var(--col-min), 1fr));
+  min-width: min-content;
+}
+
+.tg-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: transparent;
+}
+
+button.tg-day-head {
+  cursor: pointer;
+}
+
+button.tg-day-head:hover {
+  background: var(--surface-hover);
+}
+
+.tg-dow {
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tg-day-head.is-today .tg-dow {
+  color: var(--accent);
+}
+
+.tg-day-head .day-num {
+  min-width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+.tg-hours,
+.tg-col {
+  position: relative;
+  height: calc(var(--hour-height) * 24);
+}
+
+.tg-hour-label {
+  position: absolute;
+  right: 8px;
+  color: var(--text-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.tg-col {
+  border-left: 1px solid var(--border);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--hour-height) - 1px),
+    var(--border) calc(var(--hour-height) - 1px),
+    var(--border) var(--hour-height)
+  );
+}
+
+.tg-col.is-today {
+  background-color: var(--accent-soft);
+}
+
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--now);
+  pointer-events: none;
+}
+
+.now-line::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--now);
+}
+
+/* ------------------------------------------------------------------
+   Year view
+   ------------------------------------------------------------------ */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+.mini-month {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mini-month.is-current {
+  border-color: var(--accent);
+}
+
+.mini-title {
+  display: block;
+  margin: 0 0 8px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-title:hover {
+  background: var(--surface-hover);
+}
+
+.mini-month.is-current .mini-title {
+  color: var(--accent);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.mini-dow {
+  padding: 4px 0;
+  color: var(--text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mini-day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mini-day:hover {
+  background: var(--surface-hover);
+}
+
+.mini-day.is-today {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .toolbar {
+    padding: 10px 16px;
+  }
+
+  .app-title {
+    display: none;
+  }
+
+  .period-label {
+    width: 100%;
+    margin: 0;
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .view {
+    padding: 12px 16px;
+  }
+
+  .month-grid {
+    grid-auto-rows: minmax(56px, 1fr);
+  }
+
+  .month-weekdays div {
+    padding: 6px 2px;
+    font-size: 11px;
+  }
+
+  .month-cell {
+    align-items: center;
+    padding: 4px 2px;
+  }
+
+  .day-num {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .tg-day-head .day-num {
+    min-width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
